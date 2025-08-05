@@ -1,11 +1,9 @@
-# Infinity Core
+# V4 Core
 
 ## Running test
 
 1. Install dependencies with `forge install` and `yarn`
 2. Run test with `forge test --isolate`
-
-See https://github.com/pancakeswap/infinity-core/pull/35 on why `--isolate` flag is used.
 
 ## Update dependencies
 
@@ -17,11 +15,8 @@ The scripts are located in `/script` folder, deployed contract address can be fo
 
 ### Pre-req: before deployment, the follow env variable needs to be set
 ```bash
-// set script config: /script/config/{SCRIPT_CONFIG}.json
-export SCRIPT_CONFIG=ethereum-sepolia
-
-// set rpc url
-export RPC_URL=https://
+// set script config: /script/config/{CONFIG}.json
+export CONFIG=ethereum
 
 // private key need to be prefixed with 0x
 export PRIVATE_KEY=0x
@@ -36,15 +31,12 @@ Refer to the script source code for the exact command
 
 Example. within `script/01_DeployVault.s.sol`
 ```bash
-forge script script/01_DeployVault.s.sol:DeployVaultScript -vvv \
-    --rpc-url $RPC_URL \
-    --broadcast \
-    --slow
+    forge script script/01_DeployVault.s.sol:DeployVault \
+      -vvv --rpc-url $RPC_URL --broadcast --slow --verify
 ```
 
 ### Verifying
-Each script includes a verification command. Verification needs to be performed separately since the contract is deployed using the create3 method.
-
+Each script includes a verification command.
 
 Example. within `script/01_DeployVault.s.sol`
 ```bash

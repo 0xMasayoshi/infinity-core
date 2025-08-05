@@ -9,13 +9,10 @@ import {IPoolManager} from "../../src/interfaces/IPoolManager.sol";
 import {Currency} from "../../src/types/Currency.sol";
 import {PoolKey} from "../../src/types/PoolKey.sol";
 import {IVault} from "../../src/interfaces/IVault.sol";
-import {SafeCast} from "../../src/pool-bin/libraries/math/SafeCast.sol";
 import {IHooks} from "../../src/interfaces/IHooks.sol";
 import {NoIsolate} from "../helpers/NoIsolate.sol";
 
 contract VaultPoolManager is Test {
-    using SafeCast for uint128;
-
     uint256 MAX_TOKEN_BALANCE = uint128(type(int128).max);
     MockERC20 public token0;
     MockERC20 public token1;

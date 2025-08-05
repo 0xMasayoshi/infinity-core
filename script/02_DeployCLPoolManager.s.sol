@@ -1,51 +1,46 @@
-// SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
 
 import "forge-std/Script.sol";
+import {Tochi, tochiLib} from "tochi/Tochi.sol";
 import {BaseScript} from "./BaseScript.sol";
 import {IVault} from "../src/interfaces/IVault.sol";
 import {CLPoolManager} from "../src/pool-cl/CLPoolManager.sol";
-import {Create3Factory} from "pancake-create3-factory/src/Create3Factory.sol";
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+
+using tochiLib for Tochi;
 
 /**
+ * @dev DeployCLPoolManager runs two transactions:
+ *   1) deploy a new CLPoolManager contract
+ *   2) register that manager with the Vault
  *
- * Step 1: Deploy
- * forge script script/02_DeployCLPoolManager.s.sol:DeployCLPoolManagerScript -vvv \
- *     --rpc-url $RPC_URL \
- *     --broadcast \
- *     --slow \
- *     --verify
+ * @notice After running, the Vault will have the new CLPoolManager registered as an app.
+ *
+ * Usage:
+ *   CONFIG=$NETWORK PRIVATE_KEY=$PRIVATE_KEY forge script \
+ *     script/02_DeployCLPoolManager.s.sol:DeployCLPoolManager \
+ *     -vvv -rpc-url $RPC_URL --broadcast --slow --verify
  */
-contract DeployCLPoolManagerScript is BaseScript {
-    function getDeploymentSalt() public pure override returns (bytes32) {
-        return keccak256("INFINITY-CORE/CLPoolManager/1.0.0");
-    }
-
+contract DeployCLPoolManager is BaseScript {
     function run() public {
-        Create3Factory factory = Create3Factory(getAddressFromConfig("create3Factory"));
-
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         address deployer = vm.addr(deployerPrivateKey);
+        address vaultAddress = tochi.getAddress("vault");
+
+        console.log("Deployer address:", deployer);
+        console.log("Vault address:", vaultAddress);
+
         vm.startBroadcast(deployerPrivateKey);
 
-        address vault = getAddressFromConfig("vault");
-        console.log("vault address: ", address(vault));
+        // 1/2: Deploy CLPoolManager
+        console.log("1/2: Deploying CLPoolManager...");
+        CLPoolManager manager = new CLPoolManager(IVault(vaultAddress));
+        console.log("CLPoolManager deployed at:", address(manager));
 
-        /// @dev append the vault address to the creationCode
-        bytes memory creationCode = abi.encodePacked(type(CLPoolManager).creationCode, abi.encode(vault));
-
-        /// @dev prepare the payload to transfer ownership from deployment contract to real deployer address
-        bytes memory afterDeploymentExecutionPayload =
-            abi.encodeWithSelector(Ownable.transferOwnership.selector, deployer);
-
-        address clPoolManager = factory.deploy(
-            getDeploymentSalt(), creationCode, keccak256(creationCode), 0, afterDeploymentExecutionPayload, 0
-        );
-        console.log("CLPoolManager contract deployed at ", clPoolManager);
-
-        console.log("Registering CLPoolManager");
-        IVault(address(vault)).registerApp(address(clPoolManager));
+        // 2/2: Register CLPoolManager with Vault
+        console.log("2/2: Registering CLPoolManager with Vault...");
+        IVault(vaultAddress).registerApp(address(manager));
+        console.log("Registration complete");
 
         vm.stopBroadcast();
     }

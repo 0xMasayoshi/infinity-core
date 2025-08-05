@@ -4,7 +4,6 @@ pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
 import "solmate/src/test/utils/mocks/MockERC20.sol";
 import "../src/test/MockFeePoolManager.sol";
-import "../src/test/fee/MockFeeManagerHook.sol";
 import {
     MockProtocolFeeController,
     RevertingMockProtocolFeeController,
@@ -27,7 +26,6 @@ contract ProtocolFeesTest is Test {
     OutOfBoundsMockProtocolFeeController outOfBoundsFeeController;
     OverflowMockProtocolFeeController overflowFeeController;
     InvalidReturnSizeMockProtocolFeeController invalidReturnSizeFeeController;
-    MockFeeManagerHook mockFeeManagerHook;
 
     MockVault vault;
     PoolKey key;
@@ -44,7 +42,6 @@ contract ProtocolFeesTest is Test {
         outOfBoundsFeeController = new OutOfBoundsMockProtocolFeeController();
         overflowFeeController = new OverflowMockProtocolFeeController();
         invalidReturnSizeFeeController = new InvalidReturnSizeMockProtocolFeeController();
-        mockFeeManagerHook = new MockFeeManagerHook();
 
         token0 = new MockERC20("TestA", "A", 18);
         token1 = new MockERC20("TestB", "B", 18);

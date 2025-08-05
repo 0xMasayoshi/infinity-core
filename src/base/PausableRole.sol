@@ -24,7 +24,7 @@ abstract contract PausableRole is Ownable2Step {
     }
 
     /// @notice Grant the pausable role to an account
-    /// @dev Role will be granted to PCS security monitoring integration, so pause can happen the moment any suspicious activity is detected.
+    /// @dev Role will be granted to protocol security monitoring integration, so pause can happen the moment any suspicious activity is detected.
     function grantPausableRole(address account) public onlyOwner {
         hasPausableRole[account] = true;
         emit PausableRoleGranted(account);

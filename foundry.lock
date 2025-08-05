@@ -1,0 +1,14 @@
+{
+  "lib/openzeppelin-contracts": {
+    "rev": "659f3063f82422cef820de746444e6f6cba6ca7c"
+  },
+  "lib/tochi": {
+    "rev": "42e0a5cd1a0d32f408c72dc1bcfb2c3cc6bb5a2d"
+  },
+  "lib/solmate": {
+    "rev": "fadb2e2778adbf01c80275bfb99e5c14969d964b"
+  },
+  "lib/forge-std": {
+    "rev": "726a6ee5fc8427a0013d6f624e486c9130c0e336"
+  }
+}

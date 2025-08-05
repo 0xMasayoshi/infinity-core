@@ -7,7 +7,7 @@ import {IProtocolFeeController} from "./IProtocolFeeController.sol";
 interface IPoolManagerOwner {
     /// @notice pause pool manager, only owner or account with pausable role can call. Once
     /// paused, no swaps, donate or add liquidity are allowed, only remove liquidity is permitted.
-    /// @dev PCS will have security monitoring integration to pause the pool manager in case of any suspicious activity
+    /// @dev Protocol will have security monitoring integration to pause the pool manager in case of any suspicious activity
     function pausePoolManager() external;
 
     /// @notice unpause pool manager, only owner can call

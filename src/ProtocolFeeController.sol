@@ -139,7 +139,7 @@ contract ProtocolFeeController is IProtocolFeeController, Ownable2Step {
     }
 
     /// @notice Override the default protocol fee for the pool
-    /// @dev this could be used for marketing campaign where PCS takes 0 protocol fee for a pool for a period
+    /// @dev this could be used for marketing campaign where protocol takes 0 fees for a pool for a period
     /// @param newProtocolFee 1000 = 0.1%, and max at 4000 = 0.4%. If set at 0.1%, this means 0.1% of amountIn for each swap will go to protocol
     function setProtocolFee(PoolKey memory key, uint24 newProtocolFee) external onlyOwner {
         if (address(key.poolManager) != poolManager) revert InvalidPoolManager();

@@ -164,7 +164,7 @@ contract CLProtocolFeesTest is Test, Deployers, TokenFixture {
         assertEq(currency1.balanceOf(address(protocolFeeController)), expectedProtocolFees);
     }
 
-    /// @dev this should not happen as ProtocolFeeController is owned by PCS and theres no incentive for PCS to block pool creation
+    /// @dev this should not happen as ProtocolFeeController is owned by protocol and theres no incentive for protocol to block pool creation
     function testMaliciousProtocolFeeControllerReturnHugeData() public {
         IProtocolFeeController controller = IProtocolFeeController(address(new MaliciousProtocolFeeController()));
         manager.setProtocolFeeController(controller);
